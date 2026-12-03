@@ -3,16 +3,16 @@ namespace ColoniaEmMarte.Modelos
     /// Um espaço da grelha marciana. Guarda o terreno fixo, a base atribuída (se existir) e o módulo construído (se existir).
     public class Celula
     {
-        public const char Planicie = 'P';
-        public const char Gelo = 'G';
-        public const char Minerio = 'M';
-        public const char Cratera = 'C';
+        public const string Planicie = "Planície";
+        public const string Gelo = "Gelo";
+        public const string Minerio = "Minério";
+        public const string Cratera = "Cratera";
         public const char SemModulo = '-';
-        public char Terreno { get; }
+        public string Terreno { get; }
         public int BaseDoJogador { get; private set; }
         public char TipoModulo { get; private set; }
         public int DonoModulo { get; private set; }
-        public Celula(char terreno)
+        public Celula(string terreno)
         {
             Terreno = terreno;
             BaseDoJogador = 0;

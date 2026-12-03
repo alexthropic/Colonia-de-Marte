@@ -1,0 +1,15 @@
+/Users/alex/Downloads/Colonia-de-Marte/bin/Debug/net10.0/ColoniaEmMarte
+/Users/alex/Downloads/Colonia-de-Marte/bin/Debug/net10.0/ColoniaEmMarte.deps.json
+/Users/alex/Downloads/Colonia-de-Marte/bin/Debug/net10.0/ColoniaEmMarte.runtimeconfig.json
+/Users/alex/Downloads/Colonia-de-Marte/bin/Debug/net10.0/ColoniaEmMarte.dll
+/Users/alex/Downloads/Colonia-de-Marte/bin/Debug/net10.0/ColoniaEmMarte.pdb
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.AssemblyInfoInputs.cache
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.AssemblyInfo.cs
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.csproj.CoreCompileInputs.cache
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.sourcelink.json
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.dll
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/refint/ColoniaEmMarte.dll
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.pdb
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ColoniaEmMarte.genruntimeconfig.cache
+/Users/alex/Downloads/Colonia-de-Marte/obj/Debug/net10.0/ref/ColoniaEmMarte.dll
