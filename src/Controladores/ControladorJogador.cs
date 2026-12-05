@@ -1,6 +1,6 @@
-using ColoniaMarte.Modelos;
+using ColoniaEmMarte.Modelos;
 
-namespace ColoniaMarte.Controladores;
+namespace ColoniaEmMarte.Controladores;
 
 /// <summary>Instruções dos jogadores: RJ, LJ, IJ e TJ.</summary>
 public class ControladorJogador
@@ -57,6 +57,7 @@ public class ControladorJogador
             jogadoresEmJogo.Add(jogadores.Find(j => j.Nome == nome)!);
 
         JogoEmCurso = true;
+        EstadoJogo.Atual = new EstadoJogo(nomes.ToList()); // mapa, bases, recursos iniciais e vez
         return "Jogo iniciado com sucesso.";
     }
 
@@ -98,5 +99,6 @@ public class ControladorJogador
         colonos.Clear();
         desistentes.Clear();
         JogoEmCurso = false;
+        EstadoJogo.Atual = null;
     }
 }

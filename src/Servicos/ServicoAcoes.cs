@@ -17,25 +17,6 @@ namespace ColoniaEmMarte.Servicos;
 public static class ServicoAcoes
 {
     // ------------------------------------------------------------------
-    // Mensagens (texto exato do enunciado)
-    // ------------------------------------------------------------------
-
-    public const string ErroSemJogo = "Não existe jogo em curso.";                         // E1
-    public const string ErroNaoParticipa = "Jogador não participa no jogo em curso.";      // E2
-    public const string ErroNaoEAVez = "Não é a vez do jogador.";                          // E3
-
-    public const string ModuloConstruido = "Módulo construído.";
-    public const string ErroTipoInexistente = "Tipo de módulo inexistente.";
-    public const string ErroCoordenadaInvalida = "Coordenada inválida.";
-    public const string ErroLimiteConstrucoes = "Limite de construções do turno atingido.";
-    public const string ErroEspacoOcupado = "Espaço ocupado.";
-    public const string ErroTerrenoIncompativel = "Terreno incompatível.";
-    public const string ErroNaoLigado = "Espaço não ligado à colónia.";
-    public const string ErroRecursosInsuficientes = "Recursos insuficientes.";
-
-    public const string JogadorDesistiu = "Jogador desistiu.";
-
-    // ------------------------------------------------------------------
     // E1, E2, E3 — comum a CM, DS, DM e TR
     // ------------------------------------------------------------------
 
@@ -54,18 +35,18 @@ public static class ServicoAcoes
 
         if (jogo == null)
         {
-            return ErroSemJogo;
+            return Mensagens.E1_SemJogo;
         }
 
         jogador = jogo.ProcurarAtivo(nome);
         if (jogador == null)
         {
-            return ErroNaoParticipa;
+            return Mensagens.E2_NaoParticipa;
         }
 
         if (exigirVez && jogo.JogadorDaVez != jogador)
         {
-            return ErroNaoEAVez;
+            return Mensagens.E3_NaoEVez;
         }
 
         return null;
@@ -94,39 +75,39 @@ public static class ServicoAcoes
         // 4 — tipo de módulo é S, X ou H
         if (!TentarLerTipo(textoTipo, out TipoModulo tipo))
         {
-            return ErroTipoInexistente;
+            return Mensagens.CM_TipoInexistente;
         }
 
         // 5 — coordenada de A1 a H8
         if (!Coordenada.EhValida(textoCoordenada))
         {
-            return ErroCoordenadaInvalida;
+            return Mensagens.CM_CoordenadaInvalida;
         }
         Coordenada coordenada = Coordenada.Converter(textoCoordenada);
 
         // 6 — no máximo 2 construções por turno
         if (!jogador.PodeConstruirMais())
         {
-            return ErroLimiteConstrucoes;
+            return Mensagens.CM_LimiteConstrucoes;
         }
 
         // 7 — o espaço não tem uma Base atribuída nem um módulo
         Celula celula = mapa.Obter(coordenada);
         if (celula.EstaOcupada())
         {
-            return ErroEspacoOcupado;
+            return Mensagens.CM_EspacoOcupado;
         }
 
         // 8 — o tipo de módulo pode ser construído neste terreno
         if (!TerrenoPermite(tipo, celula.Terreno))
         {
-            return ErroTerrenoIncompativel;
+            return Mensagens.CM_TerrenoIncompativel;
         }
 
         // 9 — o espaço toca (sem diagonais) na Base ou num módulo do próprio jogador
         if (!mapa.TocaColoniaDe(coordenada, jogador.NumeroBase))
         {
-            return ErroNaoLigado;
+            return Mensagens.CM_NaoLigado;
         }
 
         // 10 — há energia e metal suficientes
@@ -134,13 +115,13 @@ public static class ServicoAcoes
         int custoMetal = CustoMetal(tipo);
         if (!jogador.TemRecursosPara(custoEnergia, custoMetal))
         {
-            return ErroRecursosInsuficientes;
+            return Mensagens.RecursosInsuficientes;
         }
 
         // Tudo certo: paga, conta a construção do turno e coloca o módulo no mapa
         jogador.RegistarConstrucao(custoEnergia, custoMetal);
         celula.ColocarModulo(LetraDoTipo(tipo), jogador.NumeroBase);
-        return ModuloConstruido;
+        return Mensagens.ModuloConstruido;
     }
 
     // ------------------------------------------------------------------
@@ -190,14 +171,14 @@ public static class ServicoAcoes
         {
             EstadoJogador vencedor = ativos[0];
             return new ResultadoDesistencia(
-                $"{JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.", vencedor);
+                $"{Mensagens.JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.", vencedor);
         }
 
         if (eraAVez)
         {
             jogo.PassarVez();
         }
-        return new ResultadoDesistencia(JogadorDesistiu, null);
+        return new ResultadoDesistencia(Mensagens.JogadorDesistiu, null);
     }
 
     // ------------------------------------------------------------------

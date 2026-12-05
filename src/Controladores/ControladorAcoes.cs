@@ -1,3 +1,4 @@
+using ColoniaEmMarte.Comum;
 using ColoniaEmMarte.Modelos;
 using ColoniaEmMarte.Servicos;
 
@@ -12,37 +13,61 @@ namespace ColoniaEmMarte.Controladores;
 /// </summary>
 public static class ControladorAcoes
 {
-    public const string InstrucaoInvalida = "Instrução inválida.";
-
     /// <summary>CM Nome Tipo Coordenada</summary>
     public static string ConstruirModulo(string[] argumentos)
     {
         if (argumentos.Length != 3)
         {
-            return InstrucaoInvalida;
+            return Mensagens.InstrucaoInvalida;
         }
         return ServicoAcoes.ConstruirModulo(argumentos[0], argumentos[1], argumentos[2]);
     }
 
-    /// <summary>DS Nome</summary>
+    /// <summary>
+    /// DS Nome. Além das regras do jogo (no ServicoAcoes), regista a desistência
+    /// no ControladorJogador e, se só sobrar um jogador, termina o jogo e atualiza
+    /// o historial de todos os participantes (vitória para quem ficou, derrota para
+    /// os outros, incluindo quem desistiu), tal como o TJ.
+    /// </summary>
     public static string Desistir(string[] argumentos)
     {
         if (argumentos.Length != 1)
         {
-            return InstrucaoInvalida;
+            return Mensagens.InstrucaoInvalida;
         }
 
-        ServicoAcoes.ResultadoDesistencia resultado = ServicoAcoes.Desistir(argumentos[0]);
+        string nome = argumentos[0];
+        ServicoAcoes.ResultadoDesistencia resultado = ServicoAcoes.Desistir(nome);
+
+        // Só quando o DS foi aceite: a mensagem é "Jogador desistiu." (com ou sem fim de jogo)
+        if (resultado.Mensagem.StartsWith(Mensagens.JogadorDesistiu))
+        {
+            Jogador? desistente = ProcurarNoJogo(nome);
+            if (desistente != null)
+            {
+                ControladorJogador.desistentes.Add(desistente);
+            }
+        }
 
         if (resultado.JogoTerminou)
         {
-            // Fim do jogo: deixa de haver jogo em curso.
-            // Falta, quando se juntar a parte do Marco: atualizar o historial
-            // (jogos, vitórias, derrotas) com ControladorJogador.FinalizarJogo,
-            // tal como no TJ. O vencedor é resultado.Vencedor.
+            Jogador? vencedor = ProcurarNoJogo(resultado.Vencedor!.Nome);
+            if (vencedor != null)
+            {
+                // Soma o jogo a todos, a vitória ao vencedor, e apaga o jogo em curso
+                ControladorJogador.FinalizarJogo(new List<Jogador> { vencedor });
+            }
+
+            // O jogo acaba sempre, mesmo que o historial não pudesse ser atualizado
             EstadoJogo.Atual = null;
         }
 
         return resultado.Mensagem;
+    }
+
+    /// <summary>Jogador registado (com o historial) que participa no jogo em curso.</summary>
+    private static Jogador? ProcurarNoJogo(string nome)
+    {
+        return ControladorJogador.jogadoresEmJogo.Find(j => j.Nome == nome);
     }
 }
