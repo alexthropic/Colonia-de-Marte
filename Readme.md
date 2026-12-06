@@ -11,9 +11,9 @@
 
 | Número de Estudante | Nome Completo | E-mail Institucional |
 | :--- | :--- | :--- |
-| `[20241821]` | `[Fábio Alexandre Rómulo Teixeira]` | `[20241821.iade.pt                     ` |
-| `[20241582]` | `[Marco Estrela Fonseca]` | `[20241582@iade.pt` |
-| `[Número 3]` | `[Nome Completo do Aluno 3]` | `[email3]@ext.universidadeeuropeia.pt` |
+| `20241821` | `Fábio Alexandre Rómulo Teixeira` | `20241821.iade.pt` |
+| `20241582` | `Marco Estrela Fonseca` | `20241582@iade.pt` |
+| `20240740` | `Carlos Alexandre Avelino Lima` | `20240740@iade.pt` |
 | `[Número 4]` | `[Nome Completo do Aluno 4]` | `[email4]@ext.universidadeeuropeia.pt` |
 
 ---
@@ -82,22 +82,22 @@ projeto/
 
 A carga de trabalho foi distribuída de forma rigorosa tendo em conta a ponderação oficial das instruções na avaliação quantitativa (total de 20 pontos), garantindo cerca de 5 pontos de responsabilidade direta e uma camada arquitetural a cada elemento:
 
-### Aluno 1 (`[Marco Fonseca]`) — 5 Pontos de Avaliação
+### Aluno 1 (`Marco Fonseca`) — 5 Pontos de Avaliação
 * **Camadas:** `Repositorios/*`, `Modelos/Jogador.cs`, `Controladores/ControladorJogador.cs`, `Program.cs`.
 * **Instruções:** `RJ` (1 pt), `LJ` (1 pt), `IJ` (1 pt) e `TJ` (2 pts).
 * **Responsabilidades:** Ciclo de vida da aplicação, registo e ordenação de jogadores (por vitórias e ordem alfabética), inicialização da partida e cálculo do vencedor/empate.
 
-### Aluno 2 (`[Nome do Aluno 2]`) — 5 Pontos de Avaliação
+### Aluno 2 (`Carlos Lima`) — 5 Pontos de Avaliação
 * **Camadas:** `Comum/Coordenada.cs`, `Modelos/Celula.cs`, `Tabuleiro/MapaMarte.cs`, `Servicos/ServicoConectividade.cs`.
 * **Instruções:** `DM` (3 pts) e `TR` (2 pts).
 * **Responsabilidades:** Gestão espacial do tabuleiro 8x8, trocas de recursos à taxa 3:1, execução da demolição de módulos para validação da conectividade da colónia.
 
-### Aluno 3 (`[Martim Fonseca]`) — 4 Pontos de Avaliação (Alta Complexidade)
+### Aluno 3 (`Martim Fonseca`) — 4 Pontos de Avaliação (Alta Complexidade)
 * **Camadas:** `Modelos/EstadoJogador.cs`, `Servicos/ServicoAcoes.cs`, `Controladores/ControladorAcoes.cs`.
 * **Instruções:** `CM` (3 pts) e `DS` (1 pt).
 * **Responsabilidades:** Implementação da lógica de custos e validação exaustiva dos 10 cenários de insucesso na construção de módulos (`CM`), bem como a lógica de desistência (`DS`) e limpeza de módulos do mapa.
 
-### Aluno 4 (`[Nome do Aluno 4]`) — 6 Pontos de Avaliação
+### Aluno 4 (`Fabio Romulo`) — 6 Pontos de Avaliação
 * **Camadas:** `Servicos/ServicoProducao.cs`, `Vistas/*`, `Comum/Mensagens.cs`, `Controladores/DespachanteComandos.cs`.
 * **Instruções:** `TT` (3 pts) e `DJ` (3 pts).
 * **Responsabilidades:** Ciclo de produção ao terminar turno (recolha com penalização de tempestades e abastecimento sequencial de habitats), renderização completa da grelha marciana e elaboração da suite de testes automáticos.
@@ -108,11 +108,9 @@ A carga de trabalho foi distribuída de forma rigorosa tendo em conta a pondera�
 
 1. **Precedência na Validação de Erros:**  
    Em conformidade com o enunciado, quando ocorrem múltiplos erros em simultâneo, o sistema reporta unicamente o primeiro erro segundo a ordem numérica indicada. Esta regra foi implementada através de validações encadeadas nos Serviços.
-2. **Garantia de Colónia Conexa (BFS):**  
-   Ao executar o comando de demolição (`DM`), o `ServicoConectividade` simula a remoção do módulo e efetua uma pesquisa em largura (BFS) a partir da Base do jogador. Se o número de módulos alcançados for inferior ao total de módulos remanescentes, a operação é rejeitada com a mensagem: `A demolição deixaria módulos isolados.`
-3. **Ordem de Leitura no Abastecimento de Habitats:**  
+2. **Ordem de Leitura no Abastecimento de Habitats:**  
    Durante a produção (`TT`), os habitats ativos do jogador são ordenados de cima para baixo e da esquerda para a direita (`A1` a `H8`). Caso o jogador não disponha de 1 Energia e 1 Água para todos os seus habitats, apenas os primeiros na ordem de leitura são abastecidos e acolhem colonos; os restantes ficam inativos.
-4. **Terminação Segura da Aplicação:**  
+3. **Terminação Segura da Aplicação:**  
    O ciclo de entrada em `Program.cs` interrompe a execução de forma limpa assim que deteta uma linha nula, vazia ou composta exclusivamente por caracteres de espaçamento.
 
 ---

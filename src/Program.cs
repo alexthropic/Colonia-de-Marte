@@ -49,7 +49,16 @@ public partial class Program
                         Console.WriteLine(ControladorJogador.TerminarJogo());
                     break;
 
-                // Aqui entram os case das outras instruções: CM, DM, TR, TT, DJ e DS
+                case "CM":
+                    // O ControladorAcoes confirma o número de argumentos
+                    Console.WriteLine(ControladorAcoes.ConstruirModulo(partes[1..]));
+                    break;
+
+                case "DS":
+                    Console.WriteLine(ControladorAcoes.Desistir(partes[1..]));
+                    break;
+
+                // Aqui entram os case das outras instruções: DM, TR, TT e DJ
 
                 default:
                     Console.WriteLine("Instrução inválida.");
