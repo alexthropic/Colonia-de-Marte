@@ -1,0 +1,60 @@
+using ColoniaEmMarte.Controladores;
+
+public partial class Program
+{
+    static void Main()
+    {
+        // Para os acentos das mensagens aparecerem bem
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+        while (true)
+        {
+            string? linha = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(linha))
+                break;
+
+            // null = separa por qualquer espaço em branco (espaços e tabs)
+            string[] partes = linha.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+
+            string comando = partes[0];
+
+            switch (comando)
+            {
+                case "RJ":
+                    if (partes.Length != 2)
+                        Console.WriteLine("Instrução inválida.");
+                    else
+                        Console.WriteLine(ControladorJogador.RegistarJogador(partes[1]));
+                    break;
+
+                case "LJ":
+                    if (partes.Length != 1)
+                        Console.WriteLine("Instrução inválida.");
+                    else
+                        Console.WriteLine(ControladorJogador.ListarJogadores());
+                    break;
+
+                case "IJ":
+                    // IJ + 2 a 4 nomes
+                    if (partes.Length < 3 || partes.Length > 5)
+                        Console.WriteLine("Instrução inválida.");
+                    else
+                        Console.WriteLine(ControladorJogador.IniciarJogo(partes[1..]));
+                    break;
+
+                case "TJ":
+                    if (partes.Length != 1)
+                        Console.WriteLine("Instrução inválida.");
+                    else
+                        Console.WriteLine(ControladorJogador.TerminarJogo());
+                    break;
+
+                // Aqui entram os case das outras instruções: CM, DM, TR, TT, DJ e DS
+
+                default:
+                    Console.WriteLine("Instrução inválida.");
+                    break;
+            }
+        }
+    }
+}

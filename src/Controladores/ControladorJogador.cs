@@ -1,20 +1,24 @@
-using ColoniaMarte.Modelos;
+using ColoniaEmMarte.Modelos;
 
-namespace ColoniaMarte.Controladores;
+namespace ColoniaEmMarte.Controladores;
 
 /// <summary>Instruções dos jogadores: RJ, LJ, IJ e TJ.</summary>
 public class ControladorJogador
 {
     public static List<Jogador> jogadores = new();
-    public static List<Jogador> jogadoresEmJogo = new(); // pela ordem de jogo
+    public static List<EstadoJogador> jogadoresEmJogo = new(); // pela ordem de jogo (inclui desistentes)
     public static bool JogoEmCurso = false;
-    public static Dictionary<Jogador, int> colonos = new(); // atualizado pelo TT
-    public static List<Jogador> desistentes = new();        // preenchido pelo DS
+
+    /// <summary>Procura um jogador registado pelo nome (null se não existir).</summary>
+    public static Jogador? ObterJogador(string nome)
+    {
+        return jogadores.Find(j => j.Nome == nome);
+    }
 
     /// <summary>RJ — Registar jogador.</summary>
     public static string RegistarJogador(string nome)
     {
-        if (jogadores.Exists(j => j.Nome == nome))
+        if (ObterJogador(nome) != null)
             return "Jogador existente.";
 
         jogadores.Add(new Jogador(nome));
@@ -46,15 +50,17 @@ public class ControladorJogador
             return "Existe um jogo em curso.";
 
         foreach (string nome in nomes)
-            if (jogadores.Find(j => j.Nome == nome) == null)
+            if (ObterJogador(nome) == null)
                 return "Jogador inexistente.";
 
         if (nomes.Distinct().Count() != nomes.Length)
             return "Jogador repetido.";
 
+        // O 1.º jogador fica com a Base 1, o 2.º com a Base 2, ...
+        // O EstadoJogador já começa com 3 energia, 2 água, 6 metal e 0 colonos.
         jogadoresEmJogo.Clear();
-        foreach (string nome in nomes)
-            jogadoresEmJogo.Add(jogadores.Find(j => j.Nome == nome)!);
+        for (int i = 0; i < nomes.Length; i++)
+            jogadoresEmJogo.Add(new EstadoJogador(nomes[i], i + 1));
 
         JogoEmCurso = true;
         return "Jogo iniciado com sucesso.";
@@ -66,28 +72,29 @@ public class ControladorJogador
         if (!JogoEmCurso)
             return "Não existe jogo em curso.";
 
-        List<Jogador> ativos = jogadoresEmJogo.Where(j => !desistentes.Contains(j)).ToList();
-        int maxColonos = ativos.Max(j => colonos.GetValueOrDefault(j, 0));
-        List<Jogador> melhores = ativos.Where(j => colonos.GetValueOrDefault(j, 0) == maxColonos).ToList();
+        List<EstadoJogador> ativos = jogadoresEmJogo.Where(p => p.Ativo).ToList();
+        int maxColonos = ativos.Max(p => p.Colonos);
+        List<EstadoJogador> melhores = ativos.Where(p => p.Colonos == maxColonos).ToList();
 
         FinalizarJogo(melhores);
 
         if (melhores.Count == 1)
             return $"Jogo terminado. Vencedor: {melhores[0].Nome}.";
 
-        return $"Jogo terminado. Empate: {string.Join(", ", melhores.Select(j => j.Nome))}.";
+        return $"Jogo terminado. Empate: {string.Join(", ", melhores.Select(p => p.Nome))}.";
     }
 
     /// <summary>Atualiza o historial e termina o jogo. Também usado pelo TT e pelo DS.</summary>
-    public static void FinalizarJogo(List<Jogador> vencedores)
+    public static void FinalizarJogo(List<EstadoJogador> vencedores)
     {
         bool empate = vencedores.Count > 1;
 
-        foreach (Jogador jogador in jogadoresEmJogo) // inclui desistentes
+        foreach (EstadoJogador participante in jogadoresEmJogo) // inclui desistentes
         {
+            Jogador jogador = ObterJogador(participante.Nome)!;
             jogador.Jogos++;
 
-            if (!vencedores.Contains(jogador))
+            if (!vencedores.Contains(participante))
                 jogador.Derrotas++;
             else if (empate)
                 jogador.Empates++;
@@ -95,8 +102,6 @@ public class ControladorJogador
                 jogador.Vitorias++;
         }
 
-        colonos.Clear();
-        desistentes.Clear();
         JogoEmCurso = false;
     }
 }

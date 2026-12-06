@@ -1,4 +1,4 @@
-namespace ColoniaMarte.Modelos;
+namespace ColoniaEmMarte.Modelos;
 
 /// Jogador registado e o seu historial de jogos.
 public class Jogador
