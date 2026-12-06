@@ -4,8 +4,9 @@ public partial class Program
 {
     static void Main()
     {
-        // Para os acentos das mensagens aparecerem bem
+        // Para os acentos aparecerem bem, nas mensagens e nos nomes lidos (ex.: "Zé")
         Console.OutputEncoding = System.Text.Encoding.UTF8;
+        Console.InputEncoding = System.Text.Encoding.UTF8;
 
         while (true)
         {
