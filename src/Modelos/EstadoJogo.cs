@@ -85,12 +85,7 @@ public class EstadoJogo
     public void PassarVez()
     {
         int anterior = indiceDaVez;
-        int proximo = indiceDaVez;
-        do
-        {
-            proximo = (proximo + 1) % Jogadores.Count;
-        }
-        while (!Jogadores[proximo].Ativo);
+        int proximo = IndiceDoProximoAtivo();
 
         if (proximo <= anterior)
         {
@@ -99,5 +94,26 @@ public class EstadoJogo
 
         indiceDaVez = proximo;
         JogadorDaVez.ReiniciarConstrucoes();
+    }
+
+    /// <summary>
+    /// Jogador ativo que recebe a vez a seguir ao jogador da vez, sem passar a vez.
+    /// O TT precisa dele para escrever "Novo turno do jogador ...".
+    /// </summary>
+    public EstadoJogador ProximoJogadorAtivo()
+    {
+        return Jogadores[IndiceDoProximoAtivo()];
+    }
+
+    /// <summary>Posição do jogador ativo seguinte na ordem de jogo (salta os desistentes).</summary>
+    private int IndiceDoProximoAtivo()
+    {
+        int proximo = indiceDaVez;
+        do
+        {
+            proximo = (proximo + 1) % Jogadores.Count;
+        }
+        while (!Jogadores[proximo].Ativo);
+        return proximo;
     }
 }

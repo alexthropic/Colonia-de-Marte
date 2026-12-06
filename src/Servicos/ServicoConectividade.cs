@@ -19,7 +19,7 @@ namespace ColoniaEmMarte.Servicos
         }
 
         /// Pesquisa em largura (BFS) a partir da Base do jogador.
-        private bool TodosLigadosABase(MapaMarte mapa, int jogador, Coordenada ignorada)
+        private bool TodosLigadosABase(MapaMarte mapa, int jogador, Coordenada? ignorada)
         {
             int totalModulos = ContarModulos(mapa, jogador, ignorada);
 
@@ -63,7 +63,7 @@ namespace ColoniaEmMarte.Servicos
         }
 
         /// Conta os módulos do jogador no mapa, sem contar a Base nem o espaço ignorado.
-        private int ContarModulos(MapaMarte mapa, int jogador, Coordenada ignorada)
+        private int ContarModulos(MapaMarte mapa, int jogador, Coordenada? ignorada)
         {
             int total = 0;
             for (int linha = 0; linha < Coordenada.Tamanho; linha++)
@@ -81,7 +81,7 @@ namespace ColoniaEmMarte.Servicos
         }
 
         /// Indica se o espaço tem um módulo do jogador e não é o espaço ignorado.
-        private bool EhModuloDoJogador(MapaMarte mapa, int jogador, Coordenada coordenada, Coordenada ignorada)
+        private bool EhModuloDoJogador(MapaMarte mapa, int jogador, Coordenada coordenada, Coordenada? ignorada)
         {
             bool eIgnorada = ignorada != null
                 && coordenada.Coluna == ignorada.Coluna

@@ -43,9 +43,10 @@ projeto/
     │   └── Coordenada.cs                      <-- Conversão e validação de "A1"-"H8" e cálculo de adjacências
     │
     ├── Modelos/ (Models)                      <-- Entidades de dados
-    │   ├── Enumerados.cs                      <-- Tipos de Terreno, Módulo e Recurso
+    │   ├── Enumerados.cs                      <-- Tipos de Módulo e Recurso
     │   ├── Jogador.cs                         <-- Entidade persistente do jogador (histórico de jogos)
     │   ├── EstadoJogador.cs                   <-- Estado em jogo: recursos (E, A, M), base e colonos
+    │   ├── EstadoJogo.cs                      <-- Jogo em curso: mapa, jogadores por ordem, ronda e vez
     │   └── Celula.cs                          <-- Representação do espaço da grelha marciana
     │
     ├── Repositorios/ (Repositories)           <-- Camada de acesso e armazenamento de dados em memória
@@ -56,13 +57,13 @@ projeto/
     ├── Servicos/ (Services)                   <-- Camada com regras de negócio e algoritmos
     │   ├── ServicoJogo.cs                     <-- Ciclo do jogo: rondas, turnos, desistências e fim de jogo
     │   ├── ServicoConectividade.cs            <-- Algoritmo BFS que garante a colónia sempre ligada
-    │   ├── ServicoAcoes.cs                    <-- Validação de regras de CM, DM e trocas TR
+    │   ├── ServicoAcoes.cs                    <-- Regras de CM e DS e validação E1/E2/E3 (também para DM e TR)
     │   └── ServicoProducao.cs                 <-- Recolha de recursos, tempestades e abastecimento de habitats (TT)
     │
     ├── Controladores/ (Controllers)           <-- Orquestração entre entrada, serviços e vistas
     │   ├── DespachanteComandos.cs             <-- Interpretação sintática da linha e encaminhamento
-    │   ├── ControladorJogador.cs              <-- Trata as instruções RJ, LJ, IJ, TJ e DS
-    │   └── ControladorAcoes.cs                <-- Trata as instruções CM, DM, TR, TT e DJ
+    │   ├── ControladorJogador.cs              <-- Trata as instruções RJ, LJ, IJ e TJ
+    │   └── ControladorAcoes.cs                <-- Trata as instruções CM, DS, DM, TR, TT e DJ
     │
     └── Vistas/ (Views)                        <-- Apresentação e formatação das saídas
         ├── VistaTabuleiro.cs                  <-- Desenho da matriz 8x8 e resumo no formato do comando DJ

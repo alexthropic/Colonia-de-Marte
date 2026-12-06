@@ -17,25 +17,6 @@ namespace ColoniaEmMarte.Servicos;
 public static class ServicoAcoes
 {
     // ------------------------------------------------------------------
-    // Mensagens (texto exato do enunciado)
-    // ------------------------------------------------------------------
-
-    public const string ErroSemJogo = "Não existe jogo em curso.";                         // E1
-    public const string ErroNaoParticipa = "Jogador não participa no jogo em curso.";      // E2
-    public const string ErroNaoEAVez = "Não é a vez do jogador.";                          // E3
-
-    public const string ModuloConstruido = "Módulo construído.";
-    public const string ErroTipoInexistente = "Tipo de módulo inexistente.";
-    public const string ErroCoordenadaInvalida = "Coordenada inválida.";
-    public const string ErroLimiteConstrucoes = "Limite de construções do turno atingido.";
-    public const string ErroEspacoOcupado = "Espaço ocupado.";
-    public const string ErroTerrenoIncompativel = "Terreno incompatível.";
-    public const string ErroNaoLigado = "Espaço não ligado à colónia.";
-    public const string ErroRecursosInsuficientes = "Recursos insuficientes.";
-
-    public const string JogadorDesistiu = "Jogador desistiu.";
-
-    // ------------------------------------------------------------------
     // E1, E2, E3 — comum a CM, DS, DM e TR
     // ------------------------------------------------------------------
 
@@ -54,18 +35,18 @@ public static class ServicoAcoes
 
         if (jogo == null)
         {
-            return ErroSemJogo;
+            return Mensagens.E1_SemJogo;
         }
 
         jogador = jogo.ProcurarAtivo(nome);
         if (jogador == null)
         {
-            return ErroNaoParticipa;
+            return Mensagens.E2_NaoParticipa;
         }
 
         if (exigirVez && jogo.JogadorDaVez != jogador)
         {
-            return ErroNaoEAVez;
+            return Mensagens.E3_NaoEVez;
         }
 
         return null;
@@ -94,39 +75,39 @@ public static class ServicoAcoes
         // 4 — tipo de módulo é S, X ou H
         if (!TentarLerTipo(textoTipo, out TipoModulo tipo))
         {
-            return ErroTipoInexistente;
+            return Mensagens.CM_TipoInexistente;
         }
 
         // 5 — coordenada de A1 a H8
         if (!Coordenada.EhValida(textoCoordenada))
         {
-            return ErroCoordenadaInvalida;
+            return Mensagens.CM_CoordenadaInvalida;
         }
         Coordenada coordenada = Coordenada.Converter(textoCoordenada);
 
         // 6 — no máximo 2 construções por turno
         if (!jogador.PodeConstruirMais())
         {
-            return ErroLimiteConstrucoes;
+            return Mensagens.CM_LimiteConstrucoes;
         }
 
         // 7 — o espaço não tem uma Base atribuída nem um módulo
         Celula celula = mapa.Obter(coordenada);
         if (celula.EstaOcupada())
         {
-            return ErroEspacoOcupado;
+            return Mensagens.CM_EspacoOcupado;
         }
 
         // 8 — o tipo de módulo pode ser construído neste terreno
         if (!TerrenoPermite(tipo, celula.Terreno))
         {
-            return ErroTerrenoIncompativel;
+            return Mensagens.CM_TerrenoIncompativel;
         }
 
         // 9 — o espaço toca (sem diagonais) na Base ou num módulo do próprio jogador
         if (!mapa.TocaColoniaDe(coordenada, jogador.NumeroBase))
         {
-            return ErroNaoLigado;
+            return Mensagens.CM_NaoLigado;
         }
 
         // 10 — há energia e metal suficientes
@@ -134,13 +115,13 @@ public static class ServicoAcoes
         int custoMetal = CustoMetal(tipo);
         if (!jogador.TemRecursosPara(custoEnergia, custoMetal))
         {
-            return ErroRecursosInsuficientes;
+            return Mensagens.RecursosInsuficientes;
         }
 
         // Tudo certo: paga, conta a construção do turno e coloca o módulo no mapa
         jogador.RegistarConstrucao(custoEnergia, custoMetal);
         celula.ColocarModulo(LetraDoTipo(tipo), jogador.NumeroBase);
-        return ModuloConstruido;
+        return Mensagens.ModuloConstruido;
     }
 
     // ------------------------------------------------------------------
@@ -190,14 +171,145 @@ public static class ServicoAcoes
         {
             EstadoJogador vencedor = ativos[0];
             return new ResultadoDesistencia(
-                $"{JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.", vencedor);
+                $"{Mensagens.JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.", vencedor);
         }
 
         if (eraAVez)
         {
             jogo.PassarVez();
         }
-        return new ResultadoDesistencia(JogadorDesistiu, null);
+        return new ResultadoDesistencia(Mensagens.JogadorDesistiu, null);
+    }
+
+    // ------------------------------------------------------------------
+    // DM — Demolir módulo
+    // ------------------------------------------------------------------
+
+    /// <summary>
+    /// DM Nome Coordenada. Verifica os 6 erros pela ordem do enunciado e, se nenhum
+    /// acontecer, retira o módulo do mapa e devolve 1 metal ao jogador.
+    /// Não conta para o limite de 2 construções por turno.
+    /// </summary>
+    public static string DemolirModulo(string nome, string textoCoordenada)
+    {
+        // 1, 2, 3 — jogo em curso, jogador no jogo, é a vez dele
+        string? erro = ValidarJogador(nome, true, out EstadoJogador? encontrado);
+        if (erro != null)
+        {
+            return erro;
+        }
+        EstadoJogador jogador = encontrado!;
+        MapaMarte mapa = EstadoJogo.Atual!.Mapa;
+
+        // 4 — coordenada de A1 a H8
+        if (!Coordenada.EhValida(textoCoordenada))
+        {
+            return Mensagens.CM_CoordenadaInvalida;
+        }
+        Coordenada coordenada = Coordenada.Converter(textoCoordenada);
+
+        // 5 — tem de haver um módulo do próprio jogador (a Base não é um módulo)
+        if (!mapa.TemModuloDoJogador(coordenada, jogador.NumeroBase))
+        {
+            return Mensagens.DM_SemModulo;
+        }
+
+        // 6 — depois de demolir, todos os módulos continuam ligados à Base (BFS)
+        ServicoConectividade conectividade = new ServicoConectividade();
+        if (conectividade.DemolicaoIsolaModulos(mapa, jogador.NumeroBase, coordenada))
+        {
+            return Mensagens.DM_IsolaModulos;
+        }
+
+        // Tudo certo: o espaço fica vazio e o jogador recupera 1 metal
+        mapa.Obter(coordenada).RemoverModulo();
+        jogador.AlterarRecursos(0, 0, MetalRecuperadoNaDemolicao);
+        return Mensagens.ModuloDemolido;
+    }
+
+    /// <summary>Metal que o jogador recupera ao demolir um módulo.</summary>
+    public const int MetalRecuperadoNaDemolicao = 1;
+
+    // ------------------------------------------------------------------
+    // TR — Trocar recursos
+    // ------------------------------------------------------------------
+
+    /// <summary>Unidades entregues por cada unidade recebida (taxa fixa 3 para 1).</summary>
+    public const int TaxaDeTroca = 3;
+
+    /// <summary>
+    /// TR Nome RecursoEntregue RecursoRecebido. Verifica os 6 erros pela ordem do
+    /// enunciado e, se nenhum acontecer, tira 3 do recurso entregue e dá 1 do recebido.
+    /// </summary>
+    public static string TrocarRecursos(string nome, string textoEntregue, string textoRecebido)
+    {
+        // 1, 2, 3 — jogo em curso, jogador no jogo, é a vez dele
+        string? erro = ValidarJogador(nome, true, out EstadoJogador? encontrado);
+        if (erro != null)
+        {
+            return erro;
+        }
+        EstadoJogador jogador = encontrado!;
+
+        // 4 — os dois recursos têm de ser E, A ou M
+        if (!TentarLerRecurso(textoEntregue, out Recurso entregue)
+            || !TentarLerRecurso(textoRecebido, out Recurso recebido))
+        {
+            return Mensagens.TR_RecursoInexistente;
+        }
+
+        // 5 — não se troca um recurso por ele próprio
+        if (entregue == recebido)
+        {
+            return Mensagens.TR_RecursosIguais;
+        }
+
+        // 6 — tem de ter pelo menos 3 unidades do recurso entregue
+        if (Quantidade(jogador, entregue) < TaxaDeTroca)
+        {
+            return Mensagens.RecursosInsuficientes;
+        }
+
+        // Variação de cada recurso, pela ordem do enum: energia, água, metal
+        int[] variacao = new int[3];
+        variacao[(int)entregue] -= TaxaDeTroca;
+        variacao[(int)recebido] += 1;
+        jogador.AlterarRecursos(variacao[0], variacao[1], variacao[2]);
+        return Mensagens.TrocaEfetuada;
+    }
+
+    /// <summary>
+    /// Converte a letra escrita na instrução TR ("E", "A" ou "M") no recurso.
+    /// Distingue maiúsculas de minúsculas: "e" não é válido.
+    /// </summary>
+    public static bool TentarLerRecurso(string texto, out Recurso recurso)
+    {
+        switch (texto)
+        {
+            case "E":
+                recurso = Recurso.Energia;
+                return true;
+            case "A":
+                recurso = Recurso.Agua;
+                return true;
+            case "M":
+                recurso = Recurso.Metal;
+                return true;
+            default:
+                recurso = Recurso.Energia; // valor qualquer, não é usado
+                return false;
+        }
+    }
+
+    /// <summary>Quantidade que o jogador tem de um recurso.</summary>
+    private static int Quantidade(EstadoJogador jogador, Recurso recurso)
+    {
+        switch (recurso)
+        {
+            case Recurso.Energia: return jogador.Energia;
+            case Recurso.Agua: return jogador.Agua;
+            default: return jogador.Metal;
+        }
     }
 
     // ------------------------------------------------------------------

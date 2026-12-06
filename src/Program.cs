@@ -58,7 +58,23 @@ public partial class Program
                     Console.WriteLine(ControladorAcoes.Desistir(partes[1..]));
                     break;
 
-                // Aqui entram os case das outras instruções: DM, TR, TT e DJ
+                case "DM":
+                    Console.WriteLine(ControladorAcoes.DemolirModulo(partes[1..]));
+                    break;
+
+                case "TR":
+                    Console.WriteLine(ControladorAcoes.TrocarRecursos(partes[1..]));
+                    break;
+
+                case "TT":
+                    Console.WriteLine(ControladorAcoes.TerminarTurno(partes[1..]));
+                    break;
+
+                case "DJ":
+                    // O DJ escreve várias linhas, por isso escreve ele próprio
+                    ControladorAcoes.DetalhesJogo(partes[1..]);
+                    break;
+
 
                 default:
                     Console.WriteLine("Instrução inválida.");
