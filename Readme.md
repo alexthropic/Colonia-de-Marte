@@ -55,7 +55,7 @@ projeto/
     │
     ├── Servicos/ (Services)                   <-- Camada com regras de negócio e algoritmos
     │   ├── ServicoJogo.cs                     <-- Ciclo do jogo: rondas, turnos, desistências e fim de jogo
-    │   ├── ServicoConectividade.cs            <-- Algoritmo BFS que garante a colónia sempre ligada
+    │   ├── ServicoConectividade.cs            <-- Verificação da conectividade da colónia
     │   ├── ServicoAcoes.cs                    <-- Validação de regras de CM, DM e trocas TR
     │   └── ServicoProducao.cs                 <-- Recolha de recursos, tempestades e abastecimento de habitats (TT)
     │
@@ -72,7 +72,7 @@ projeto/
 ### Papel de Cada Camada:
 1. **Modelos:** Armazenam o estado do domínio sem dependências externas.
 2. **Repositórios:** Gerem o ciclo de vida dos dados em memória (por exemplo, guardar a lista de jogadores registados entre partidas).
-3. **Serviços:** Contêm todas as regras do jogo e algoritmos complexos (ex: a pesquisa BFS para prevenir demolições que isolem módulos).
+3. **Serviços:** Contêm todas as regras do jogo e as validações necessárias (ex: verificar que uma demolição não deixa módulos isolados).
 4. **Controladores:** Recebem os argumentos inseridos na consola, acionam as operações nos Serviços e solicitam à Vista a apresentação do resultado.
 5. **Vistas:** Garantem que cada linha de texto emitida para a consola corresponde rigorosamente ao formato exigido no enunciado.
 
