@@ -128,57 +128,47 @@ public static class ServicoAcoes
     // DS — Desistir
     // ------------------------------------------------------------------
 
-    /// <summary>Resultado do DS: a mensagem e, se o jogo acabou, o vencedor.</summary>
-    public class ResultadoDesistencia
-    {
-        public string Mensagem { get; }
-
-        /// <summary>Último jogador ativo, se a desistência terminou o jogo; senão null.</summary>
-        public EstadoJogador? Vencedor { get; }
-
-        public bool JogoTerminou => Vencedor != null;
-
-        public ResultadoDesistencia(string mensagem, EstadoJogador? vencedor)
-        {
-            Mensagem = mensagem;
-            Vencedor = vencedor;
-        }
-    }
-
     /// <summary>
     /// DS Nome. Pode ser feito em qualquer momento (não precisa de ser a vez do jogador).
     /// O jogador deixa de participar, os seus módulos saem do mapa e a sua Base
     /// passa a ser Planície vazia. Se era a vez dele, a vez passa ao jogador ativo
     /// seguinte (sem produção). Se só sobrar um jogador ativo, esse vence.
     /// </summary>
-    public static ResultadoDesistencia Desistir(string nome)
+    /// <param name="vencedor">
+    /// O jogador que ficou sozinho, se a desistência terminou o jogo; senão fica null.
+    /// </param>
+    /// <returns>A mensagem a mostrar.</returns>
+    public static string Desistir(string nome, out EstadoJogador? vencedor)
     {
-        // E1 e E2 (sem E3)
+        vencedor = null;
+
+        // E1 e E2 (o DS não verifica o E3: pode-se desistir fora da vez)
         string? erro = ValidarJogador(nome, false, out EstadoJogador? encontrado);
         if (erro != null)
         {
-            return new ResultadoDesistencia(erro, null);
+            return erro;
         }
-        EstadoJogador jogador = encontrado!;
-        EstadoJogo jogo = EstadoJogo.Atual!;
+        EstadoJogador jogador = encontrado!; // sem erro, o jogador foi encontrado
+        EstadoJogo jogo = EstadoJogo.Atual!;  // sem erro, há jogo em curso
 
         bool eraAVez = jogo.JogadorDaVez == jogador;
         jogador.Desistir();
         jogo.Mapa.LimparJogador(jogador.NumeroBase);
 
+        // Só sobra um jogador: esse ganha e o jogo acaba
         List<EstadoJogador> ativos = jogo.JogadoresAtivos();
         if (ativos.Count == 1)
         {
-            EstadoJogador vencedor = ativos[0];
-            return new ResultadoDesistencia(
-                $"{Mensagens.JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.", vencedor);
+            vencedor = ativos[0];
+            return $"{Mensagens.JogadorDesistiu} Jogo terminado. Vencedor: {vencedor.Nome}.";
         }
 
+        // O jogo continua: se era a vez de quem desistiu, passa ao seguinte
         if (eraAVez)
         {
             jogo.PassarVez();
         }
-        return new ResultadoDesistencia(Mensagens.JogadorDesistiu, null);
+        return Mensagens.JogadorDesistiu;
     }
 
     // ------------------------------------------------------------------

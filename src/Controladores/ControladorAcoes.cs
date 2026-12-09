@@ -59,12 +59,7 @@ public static class ControladorAcoes
 
         if (resultado.Vencedor != null)
         {
-            Jogador? vencedor = ProcurarNoJogo(resultado.Vencedor.Nome);
-            if (vencedor != null)
-            {
-                ControladorJogador.FinalizarJogo(new List<Jogador> { vencedor });
-            }
-            EstadoJogo.Atual = null;
+            TerminarJogoComVencedor(resultado.Vencedor.Nome);
         }
 
         return resultado.Mensagem;
@@ -91,10 +86,8 @@ public static class ControladorAcoes
     }
 
     /// <summary>
-    /// DS Nome. Além das regras do jogo (no ServicoAcoes), regista a desistência
-    /// no ControladorJogador e, se só sobrar um jogador, termina o jogo e atualiza
-    /// o historial de todos os participantes (vitória para quem ficou, derrota para
-    /// os outros, incluindo quem desistiu), tal como o TJ.
+    /// DS Nome. As regras estão no ServicoAcoes.Desistir; aqui, se só sobrar
+    /// um jogador, termina-se o jogo e atualiza-se o historial, como no TJ.
     /// </summary>
     public static string Desistir(string[] argumentos)
     {
@@ -103,38 +96,31 @@ public static class ControladorAcoes
             return Mensagens.InstrucaoInvalida;
         }
 
-        string nome = argumentos[0];
-        ServicoAcoes.ResultadoDesistencia resultado = ServicoAcoes.Desistir(nome);
+        string mensagem = ServicoAcoes.Desistir(argumentos[0], out EstadoJogador? vencedor);
 
-        // Só quando o DS foi aceite: a mensagem é "Jogador desistiu." (com ou sem fim de jogo)
-        if (resultado.Mensagem.StartsWith(Mensagens.JogadorDesistiu))
+        if (vencedor != null)
         {
-            Jogador? desistente = ProcurarNoJogo(nome);
-            if (desistente != null)
-            {
-                ControladorJogador.desistentes.Add(desistente);
-            }
+            TerminarJogoComVencedor(vencedor.Nome);
         }
 
-        if (resultado.JogoTerminou)
-        {
-            Jogador? vencedor = ProcurarNoJogo(resultado.Vencedor!.Nome);
-            if (vencedor != null)
-            {
-                // Soma o jogo a todos, a vitória ao vencedor, e apaga o jogo em curso
-                ControladorJogador.FinalizarJogo(new List<Jogador> { vencedor });
-            }
-
-            // O jogo acaba sempre, mesmo que o historial não pudesse ser atualizado
-            EstadoJogo.Atual = null;
-        }
-
-        return resultado.Mensagem;
+        return mensagem;
     }
 
-    /// <summary>Jogador registado (com o historial) que participa no jogo em curso.</summary>
-    private static Jogador? ProcurarNoJogo(string nome)
+    /// <summary>
+    /// Fim do jogo com um vencedor (pelo TT, aos 15 colonos, ou pelo DS, quando só
+    /// sobra um jogador). Atualiza o historial de todos os participantes, incluindo
+    /// os que desistiram: +1 jogo, +1 vitória para o vencedor e +1 derrota para os
+    /// outros. Depois deixa de haver jogo em curso.
+    /// </summary>
+    private static void TerminarJogoComVencedor(string nomeVencedor)
     {
-        return ControladorJogador.jogadoresEmJogo.Find(j => j.Nome == nome);
+        Jogador? vencedor = ControladorJogador.jogadoresEmJogo.Find(j => j.Nome == nomeVencedor);
+        if (vencedor != null)
+        {
+            ControladorJogador.FinalizarJogo(new List<Jogador> { vencedor });
+        }
+
+        // O jogo acaba sempre, mesmo que o historial não pudesse ser atualizado
+        EstadoJogo.Atual = null;
     }
 }

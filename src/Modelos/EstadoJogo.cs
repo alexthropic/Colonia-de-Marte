@@ -2,7 +2,7 @@ namespace ColoniaEmMarte.Modelos;
 
 /// <summary>
 /// Estado do jogo em curso: o mapa, os jogadores pela ordem de jogo, a ronda
-/// e de quem é a vez. Só existe um jogo de cada vez, guardado em <see cref="Atual"/>.
+/// e de quem é a vez. Só existe um jogo de cada vez, guardado em Atual.
 ///
 /// É usado por todas as instruções que precisam do jogo (CM, DS, DM, TR, TT, DJ):
 ///   - o IJ cria-o:            EstadoJogo.Atual = new EstadoJogo(nomes);
@@ -45,9 +45,17 @@ public class EstadoJogo
         indiceDaVez = 0;
     }
 
-    public EstadoJogador JogadorDaVez => Jogadores[indiceDaVez];
+    /// <summary>Jogador a quem pertence a vez.</summary>
+    public EstadoJogador JogadorDaVez
+    {
+        get { return Jogadores[indiceDaVez]; }
+    }
 
-    public bool EmTempestade => Ronda % 4 == 0;
+    /// <summary>As rondas múltiplas de 4 (4, 8, 12, ...) são rondas de tempestade.</summary>
+    public bool EmTempestade
+    {
+        get { return Ronda % 4 == 0; }
+    }
 
     /// <summary>Jogador que ainda não desistiu, com esse nome; null se não existir (erro E2).</summary>
     public EstadoJogador? ProcurarAtivo(string nome)
