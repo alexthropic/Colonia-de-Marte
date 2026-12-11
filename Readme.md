@@ -14,7 +14,7 @@
 | `20241821` | `Fábio Alexandre Rómulo Teixeira` | `20241821.iade.pt` |
 | `20241582` | `Marco Estrela Fonseca` | `20241582@iade.pt` |
 | `20240740` | `Carlos Alexandre Avelino Lima` | `20240740@iade.pt` |
-| `20241218` | `Martim Fonseca` | `20241218` |
+| `20241218` | `Martim Fonseca` | `20241218@iade.pt` |
 
 ---
 
