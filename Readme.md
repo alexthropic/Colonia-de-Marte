@@ -94,7 +94,7 @@ A carga de trabalho foi distribuída de forma rigorosa tendo em conta a pondera�
 ### Aluno 4 (`Fabio Romulo`) — 6 Pontos de Avaliação
 * **Camadas:** `Servicos/ServicoProducao.cs`, `Vistas/VistaTabuleiro.cs`, `Comum/Mensagens.cs`.
 * **Instruções:** `TT` (3 pts) e `DJ` (3 pts).
-* **Responsabilidades:** Ciclo de produção ao terminar turno (recolha com penalização de tempestades e abastecimento sequencial de habitats), renderização completa da grelha marciana e elaboração da suite de testes automáticos.
+* **Responsabilidades:** Ciclo de produção ao terminar turno (recolha com penalização de tempestades e abastecimento sequencial de habitats), renderização completa da grelha marciana.
 
 ---
 
