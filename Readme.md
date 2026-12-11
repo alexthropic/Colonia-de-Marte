@@ -113,7 +113,7 @@ A carga de trabalho foi distribuída de forma rigorosa tendo em conta a pondera�
 
 O jogo lê **uma instrução por linha**. Cada linha começa pelo código da instrução (2 letras), seguido dos respetivos argumentos separados por espaços. Uma **linha vazia** termina a aplicação.
 
-Cada instrução abaixo corresponde a um método no código: as de jogador em `ControladorJogador` (RJ, LJ, IJ, TJ) e as ações em `ControladorAcoes` (CM, DS, DM, TR, TT, DJ), encaminhadas pelo ciclo principal de [Program.cs](file:///c:/Users/alexr/Desktop/Colonia-de-Marte/src/Program.cs).
+Cada instrução abaixo corresponde a um método no código: as de jogador em `ControladorJogador` (RJ, LJ, IJ, TJ) e as ações em `ControladorAcoes` (CM, DS, DM, TR, TT, DJ), encaminhadas pelo ciclo principal de [Program.cs](src/Program.cs).
 
 ### 6.1 Ciclo de uma partida
 
