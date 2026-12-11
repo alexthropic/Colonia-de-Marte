@@ -33,7 +33,7 @@ Para assegurar uma elevada coesão e um baixo acoplamento, a solução no diret�
 ```text
 projeto/
 │
-├── README.md                                  <-- Relatório do projeto
+├── Readme.md                                  <-- Relatório do projeto
 ├── ColoniaEmMarte.csproj                      <-- Ficheiro de projeto (.NET 8)
 │
 └── src/
