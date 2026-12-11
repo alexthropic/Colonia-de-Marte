@@ -52,14 +52,8 @@ projeto/
     │   └── Celula.cs                          <-- Representação do espaço da grelha marciana
     │
     ├── Servicos/ (Services)                   <-- Camada com regras de negócio e algoritmos
-<<<<<<< HEAD
-    │   ├── ServicoJogo.cs                     <-- Ciclo do jogo: rondas, turnos, desistências e fim de jogo
-    │   ├── ServicoConectividade.cs            <-- Verificação da conectividade da colónia
-    │   ├── ServicoAcoes.cs                    <-- Validação de regras de CM, DM e trocas TR
-=======
     │   ├── ServicoAcoes.cs                    <-- Regras de CM e DS e validação E1/E2/E3 (também para DM e TR)
     │   ├── ServicoConectividade.cs            <-- Verificação da conectividade da colónia
->>>>>>> origin/develop
     │   └── ServicoProducao.cs                 <-- Recolha de recursos, tempestades e abastecimento de habitats (TT)
     │
     ├── Controladores/ (Controllers)           <-- Orquestração entre entrada, serviços e vistas
@@ -72,16 +66,9 @@ projeto/
 
 ### Papel de Cada Camada:
 1. **Modelos:** Armazenam o estado do domínio sem dependências externas.
-<<<<<<< HEAD
-2. **Repositórios:** Gerem o ciclo de vida dos dados em memória (por exemplo, guardar a lista de jogadores registados entre partidas).
-3. **Serviços:** Contêm todas as regras do jogo e as validações necessárias (ex: verificar que uma demolição não deixa módulos isolados).
-4. **Controladores:** Recebem os argumentos inseridos na consola, acionam as operações nos Serviços e solicitam à Vista a apresentação do resultado.
-5. **Vistas:** Garantem que cada linha de texto emitida para a consola corresponde rigorosamente ao formato exigido no enunciado.
-=======
 2. **Serviços:** Contêm todas as regras do jogo e as validações necessárias (ex: verificar que uma demolição não deixa módulos isolados).
 3. **Controladores:** Recebem os argumentos inseridos na consola, acionam as operações nos Serviços e solicitam à Vista a apresentação do resultado.
 4. **Vistas:** Garantem que cada linha de texto emitida para a consola corresponde rigorosamente ao formato exigido no enunciado.
->>>>>>> origin/develop
 
 ---
 
